@@ -1,0 +1,1 @@
+Initializing the wiki. The full content is pushed in the next commit.
