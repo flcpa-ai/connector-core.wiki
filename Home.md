@@ -1,10 +1,9 @@
-**`lib-connector-core`** holds the capability contract and the governance code shared by the
+**`connector-core`** holds the capability contract and the governance code shared by the
 FLCPA.AI and Small Biz Data marketplace connectors. This wiki is the **internal handbook** for the
 package: private to the `flcpa-ai` organization.
 
-Package name is `@flcpa-ai/connector-core`; the repo is `lib-connector-core`. Two names for one
-thing, on purpose — the repo follows the `lib-` prefix (hub `DECISIONS.md` #16) and the package is
-scoped so an import line makes it obvious the code is ours.
+Published as `@flcpa-ai/connector-core`. The scope makes it obvious in an import line where the
+code comes from, and keeps it from colliding with an unrelated package of the same name.
 
 | Where | What |
 | --- | --- |
