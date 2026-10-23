@@ -23,11 +23,14 @@ No Pages site. Pages is public on the Team plan, and this is internal tooling.
 | Consumed by any connector | **No.** Adoption is one PR per connector (hub Proposal Step 2) |
 | Released | **`v0.1.1`**, 2026-10-22. Installs and imports correctly **with and without** `ignore-scripts`, verified from clean directories. `v0.1.0` is superseded and should not be used |
 
-The contract is merged but **nothing depends on it**, so it is still cheap to change. The four
-questions in [[The Contract]] are open on their merits, not pending a review. Once a connector
-adopts it, a breaking change costs three PRs instead of one.
+Two connectors install the package — Shopify for token encryption, QuickBooks for money, crypto,
+dataset naming and the read-only guard — but **nothing implements `ConnectorAdapter` yet**. The
+four questions in [[The Contract]] were **settled on 2026-10-22**, before any implementation could
+settle them by precedent; hub `DECISIONS.md` #21–#23 carry the reasoning.
 
-**Next:** a first adoption. The per-connector plan lives in the hub wiki.
+**Next:** `v0.2.0` for the two answers that change the contract — `pull()` loses `changedSince`,
+and a connector-level health check joins the three capabilities. Then the adapters. The
+per-connector plan lives in the hub wiki.
 
 Install `v0.1.1` or later. **Not `v0.1.0`** — it ships no `dist/` under `ignore-scripts` and every
 import fails. See [[Releasing]].

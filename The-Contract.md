@@ -1,9 +1,13 @@
 `src/contract.ts`. The three capabilities every connector implements.
 
-**Merged** in [PR #1](https://github.com/flcpa-ai/connector-core/pull/1), 2026-10-21 — but
-nothing consumes it yet, so it is still cheap to change. The open questions at the bottom of this
-page are real, and worth settling **before** the first connector adopts it: after that, a contract
-that turns out wrong costs three PRs to fix instead of one.
+**Merged** in [PR #1](https://github.com/flcpa-ai/connector-core/pull/1), 2026-10-21. Two
+connectors now install the package, but **nothing implements `ConnectorAdapter` yet**, which is
+what kept the questions at the bottom of this page cheap. They were **all settled on 2026-10-22**,
+before the first implementation — deliberately, because after that a contract that turns out wrong
+costs three PRs instead of one.
+
+Two of the answers change what is written below. **`v0.2.0` is not released yet**, so the shapes
+on this page are still `v0.1.1`: treat the Open Questions table as what is coming.
 
 ## The Three Capabilities
 
@@ -98,13 +102,15 @@ A dataset-name collision appends the **slugged** tenant id, not the raw one. Bot
 appended a numeric platform id, which was safe for a numeric platform id — a shop
 domain would have put dots into a BigQuery dataset name. There is a test.
 
-## Open Questions
+## Open Questions — All Settled 2026-10-22
 
-Decided alone and worth challenging before anything depends on them:
+Settled before anything implemented `ConnectorAdapter`, which is why they were
+cheap to settle. Hub `DECISIONS.md` #21–#23 carry the reasoning; two of them
+change this contract and need a `v0.2.0`.
 
-| Question | The alternative |
-| --- | --- |
-| `list()` returns disconnected tenants too | `list()` means "working connections", and the gateway gets simpler |
-| `pull()` takes `changedSince` from the caller | Each connector owns its own watermark and the caller never passes one — harder to get wrong |
-| `health()` is per-tenant only | "Is this integration up at all" currently needs a loop, which may be the wrong shape for a status page |
-| Package name differs from the repo name | Make them match exactly |
+| Question | Answer | Effect here |
+| --- | --- | --- |
+| Does `list()` return disconnected tenants? | **Yes**, all of them, each carrying its status; the caller filters. A lapsed connection is the one needing attention, and hiding it makes silence look like success | None. The contract already says this |
+| Who owns the incremental watermark? | **The connector.** A caller-supplied date that is stale or clock-skewed syncs less and still reports success — a quietly incomplete ledger. Both shipped connectors already work this way | **Breaking**: `changedSince` leaves `PullOptions`, replaced by an explicit full-reload choice. The "ignore a watermark that is too old" rule goes with it |
+| Is `health()` per-tenant only? | **No** — it keeps its per-tenant form and gains a connector-level companion answering from stored state plus one probe, never a per-tenant API call. An overview over 26 orgs must not cost 26 calls against a metered quota | **Additive**: a fourth `ReadCapability` name and one new method |
+| Package name differs from the repo name? | **Settled by hub DECISION #20**: published as `connector-core`, so repo and package match | None |

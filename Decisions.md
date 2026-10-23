@@ -20,8 +20,10 @@ them, not here.
 | Question | Waiting on |
 | --- | --- |
 | Whether to delete the `v0.1.0` tag | Nothing consumes it, and leaving it is a trap: it installs cleanly under `ignore-scripts` and then fails every import. Not deleted — removing a published tag is the maintainer's call |
-| The four contract questions in [[The Contract]] | the maintainer. Cheap now; three PRs once a connector adopts it |
+| ~~The four contract questions in [[The Contract]]~~ | **Settled 2026-10-22**, hub `DECISIONS.md` #21–#23, before anything implemented `ConnectorAdapter`. Two need a `v0.2.0` |
 | First consumer, and in what order | Tracked with the connectors |
 
 PR #1 merged 2026-10-21 without the four questions being settled. They did not block the merge —
-nothing consumes the package — but they get more expensive with every adoption.
+nothing consumed the package — and they were settled on 2026-10-22, still before anything
+implemented `ConnectorAdapter`. That timing was the whole point: the first implementation would
+have answered all three by precedent, in a shipped app, rather than on their merits.
