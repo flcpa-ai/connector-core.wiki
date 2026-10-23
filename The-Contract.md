@@ -6,8 +6,9 @@ what kept the questions at the bottom of this page cheap. They were **all settle
 before the first implementation — deliberately, because after that a contract that turns out wrong
 costs three PRs instead of one.
 
-Two of the answers change what is written below. **`v0.2.0` is not released yet**, so the shapes
-on this page are still `v0.1.1`: treat the Open Questions table as what is coming.
+Two of the answers changed what is written below, and **`v0.2.0` is released** — the shapes on
+this page are that release. `PullOptions` takes `mode` rather than `changedSince`, and `status()`
+is the fourth read capability.
 
 ## The Three Capabilities
 

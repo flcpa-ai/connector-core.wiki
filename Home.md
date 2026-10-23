@@ -28,9 +28,10 @@ dataset naming and the read-only guard — but **nothing implements `ConnectorAd
 four questions in [[The Contract]] were **settled on 2026-10-22**, before any implementation could
 settle them by precedent; hub `DECISIONS.md` #21–#23 carry the reasoning.
 
-**Next:** `v0.2.0` for the two answers that change the contract — `pull()` loses `changedSince`,
-and a connector-level health check joins the three capabilities. Then the adapters. The
-per-connector plan lives in the hub wiki.
+**`v0.2.0` is released** (2026-10-22): `pull()` lost `changedSince` for `mode`, and `status()`
+joined the read capabilities. Breaking, but it cost nothing — neither installer used the contract.
+
+**Next:** the adapters, QuickBooks first. The per-connector plan lives in the hub wiki.
 
 Install `v0.1.1` or later. **Not `v0.1.0`** — it ships no `dist/` under `ignore-scripts` and every
 import fails. See [[Releasing]].
